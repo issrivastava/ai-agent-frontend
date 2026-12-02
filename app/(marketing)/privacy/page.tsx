@@ -6,7 +6,7 @@ import { SUPPORT_EMAIL, supportMailto } from '@/lib/contact';
 export const metadata: Metadata = {
   title: 'Privacy policy',
   description:
-    'What the AI Agent Platform collects, why we collect it, who else sees it, how long we keep it, and the rights you have over your data.',
+    'What Nexora.ai collects, why we collect it, who else sees it, how long we keep it, and the rights you have over your data.',
 };
 
 const UPDATED = '30 November 2026';
@@ -18,7 +18,7 @@ const sections: LegalSection[] = [
     blocks: [
       {
         type: 'p',
-        text: 'This policy explains what the AI Agent Platform collects, why we collect it, who else sees it, and what you can ask us to do with it. It covers the app and the public pages on the same address.',
+        text: 'This policy explains what Nexora.ai collects, why we collect it, who else sees it, and what you can ask us to do with it. It covers the app and the public pages on the same address.',
       },
       {
         type: 'p',
@@ -258,8 +258,8 @@ export default function PrivacyPage() {
       intro={
         <>
           <p>
-            This policy explains what the AI Agent Platform collects, why, who else sees it, and
-            what you can ask us to do about it.
+            This policy explains what Nexora.ai collects, why, who else sees it, and what you can
+            ask us to do about it.
           </p>
           <p className="mt-3">
             Plain-language summary: we keep your account, your workspace and an audit trail; we pass

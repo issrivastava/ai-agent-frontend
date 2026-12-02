@@ -72,8 +72,8 @@ export function HelpDialog() {
           </p>
           <DialogTitle className="mt-1 text-xl">How this platform works</DialogTitle>
           <DialogDescription>
-            AI Agent Platform is a supervised workspace for customer operations. Agents do the work;
-            your team keeps the final say.
+            Nexora.ai is a supervised workspace for customer operations. Agents do the work; your
+            team keeps the final say.
           </DialogDescription>
         </DialogHeader>
 

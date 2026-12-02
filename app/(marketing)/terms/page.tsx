@@ -6,7 +6,7 @@ import { SUPPORT_EMAIL, supportMailto } from '@/lib/contact';
 export const metadata: Metadata = {
   title: 'Terms and conditions',
   description:
-    'The terms that apply when you use the AI Agent Platform: accounts, acceptable use, AI agents and their limits, your content, liability, and contact.',
+    'The terms that apply when you use Nexora.ai: accounts, acceptable use, AI agents and their limits, your content, liability, and contact.',
 };
 
 const UPDATED = '30 November 2026';
@@ -18,7 +18,7 @@ const sections: LegalSection[] = [
     blocks: [
       {
         type: 'p',
-        text: 'The AI Agent Platform (the "Platform") is a workspace where AI agents work customer support tickets and pull structured data out of documents, under human supervision. It lets you build workflows, run them, and watch every step as it happens.',
+        text: 'Nexora.ai (the "Platform") is a workspace where AI agents work customer support tickets and pull structured data out of documents, under human supervision. It lets you build workflows, run them, and watch every step as it happens.',
       },
       {
         type: 'p',
@@ -235,8 +235,8 @@ export default function TermsPage() {
       intro={
         <>
           <p>
-            These terms govern your use of the AI Agent Platform. By creating an account or using
-            the Platform you agree to them. If you do not agree, please do not use the Platform.
+            These terms govern your use of Nexora.ai. By creating an account or using the Platform
+            you agree to them. If you do not agree, please do not use the Platform.
           </p>
           <p className="mt-3">
             Plain-language summary: you keep your data, we keep the service running, the agents are

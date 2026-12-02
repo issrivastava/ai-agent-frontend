@@ -11,22 +11,22 @@ const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono'
 
 export const metadata: Metadata = {
   title: {
-    default: 'AI Agent Platform',
-    template: '%s · AI Agent Platform',
+    default: 'Nexora.ai',
+    template: '%s · Nexora.ai',
   },
   description:
     'Multi-agent operations for support dispatch, approval-gated actions, and document data extraction.',
   appleWebApp: {
     capable: true,
-    title: 'AI Agent Platform',
+    title: 'Nexora.ai',
     statusBarStyle: 'default',
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fdf7f7' },
-    { media: '(prefers-color-scheme: dark)', color: '#140c0d' },
+    { media: '(prefers-color-scheme: light)', color: '#fcf9fb' },
+    { media: '(prefers-color-scheme: dark)', color: '#110a18' },
   ],
 };
 

@@ -1,5 +1,5 @@
 /*
- * AI Agent Platform service worker.
+ * Nexora.ai service worker.
  * - Network-first navigations with an offline fallback page.
  * - Cache-first for hashed build assets and static images/fonts.
  * - Never touches /api requests (auth and data stay network-only).

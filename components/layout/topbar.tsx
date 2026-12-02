@@ -37,7 +37,7 @@ function resolvePage(pathname: string) {
     .sort((a, b) => b.href.length - a.href.length)
     .find((item) => pathname === item.href || pathname.startsWith(`${item.href}/`));
 
-  return { label: match?.label ?? 'Workspace', group: match?.group ?? 'AI Agent Platform' };
+  return { label: match?.label ?? 'Workspace', group: match?.group ?? 'Nexora.ai' };
 }
 
 export function Topbar() {
@@ -115,7 +115,9 @@ export function Topbar() {
                 className="flex items-center gap-2.5"
               >
                 <LogoMark className="size-8 rounded-lg" />
-                AI Agent Platform
+                <span>
+                  Nexora<span className="text-brand-1">.ai</span>
+                </span>
               </Link>
             </SheetTitle>
           </SheetHeader>

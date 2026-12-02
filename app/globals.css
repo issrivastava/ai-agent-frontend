@@ -53,104 +53,104 @@
 }
 
 :root {
-  /* Warm Blush-Alabaster & Soft Rose-Stone Neutrals (Hue ~12–24) */
-  --background: oklch(0.98 0.007 18);
-  --foreground: oklch(0.205 0.018 12);
-  --card: oklch(0.996 0.004 18);
-  --card-foreground: oklch(0.205 0.018 12);
-  --popover: oklch(0.996 0.004 18);
-  --popover-foreground: oklch(0.205 0.018 12);
+  /* Crisp Alabaster & Soft Plum-Slate Neutrals */
+  --background: oklch(0.985 0.004 330);
+  --foreground: oklch(0.195 0.022 315);
+  --card: oklch(0.997 0.002 330);
+  --card-foreground: oklch(0.195 0.022 315);
+  --popover: oklch(0.997 0.002 330);
+  --popover-foreground: oklch(0.195 0.022 315);
 
-  /* Rich Berry Rose Primary (Hue ~354) */
-  --primary: oklch(0.54 0.165 354);
-  --primary-foreground: oklch(0.988 0.005 18);
+  /* Crisp Enterprise Pink Primary */
+  --primary: oklch(0.54 0.18 350);
+  --primary-foreground: oklch(0.99 0.004 340);
 
-  /* Soft Petal-Mist & Warm Linen Surfaces */
-  --secondary: oklch(0.946 0.015 14);
-  --secondary-foreground: oklch(0.26 0.025 12);
-  --muted: oklch(0.948 0.013 16);
-  --muted-foreground: oklch(0.49 0.02 14);
+  /* Soft Plum-Mist Surfaces */
+  --secondary: oklch(0.952 0.010 325);
+  --secondary-foreground: oklch(0.24 0.026 315);
+  --muted: oklch(0.955 0.009 325);
+  --muted-foreground: oklch(0.47 0.020 315);
 
-  /* Dusty Rose Hover & Tag Tint */
-  --accent: oklch(0.934 0.028 10);
-  --accent-foreground: oklch(0.38 0.12 354);
+  /* Subtle Pink-Plum Hover & Tag Tint */
+  --accent: oklch(0.942 0.022 342);
+  --accent-foreground: oklch(0.36 0.13 348);
 
   --destructive: oklch(0.53 0.21 25);
-  --border: oklch(0.892 0.015 15);
-  --input: oklch(0.882 0.017 15);
-  --ring: oklch(0.54 0.165 354);
+  --border: oklch(0.895 0.012 320);
+  --input: oklch(0.885 0.014 320);
+  --ring: oklch(0.54 0.18 350);
 
-  /* Editorial Pink Brand Accents: Berry Rose -> Dusty Pink -> Warm Coral */
-  --brand-1: oklch(0.54 0.165 354);
-  --brand-2: oklch(0.62 0.155 8);
-  --brand-3: oklch(0.68 0.135 28);
-  --brand-soft: oklch(0.944 0.028 10);
+  /* Pink -> Rose-Plum -> Midnight Purple Brand Accents */
+  --brand-1: oklch(0.54 0.18 350);
+  --brand-2: oklch(0.59 0.16 336);
+  --brand-3: oklch(0.46 0.14 308);
+  --brand-soft: oklch(0.946 0.026 344);
 
-  /* Warm Rose Chart Palette */
-  --chart-1: oklch(0.54 0.165 354);
-  --chart-2: oklch(0.66 0.14 26);
+  /* Brand Chart Palette */
+  --chart-1: oklch(0.54 0.18 350);
+  --chart-2: oklch(0.60 0.15 320);
   --chart-3: oklch(0.72 0.13 72);
-  --chart-4: oklch(0.5 0.09 155);
-  --chart-5: oklch(0.52 0.12 315);
+  --chart-4: oklch(0.52 0.11 155);
+  --chart-5: oklch(0.48 0.14 295);
 
   --radius: 0.65rem;
 
-  --sidebar: oklch(0.968 0.01 16);
-  --sidebar-foreground: oklch(0.225 0.018 12);
-  --sidebar-primary: oklch(0.54 0.165 354);
-  --sidebar-primary-foreground: oklch(0.988 0.005 18);
-  --sidebar-accent: oklch(0.934 0.028 10);
-  --sidebar-accent-foreground: oklch(0.38 0.12 354);
-  --sidebar-border: oklch(0.892 0.015 15);
-  --sidebar-ring: oklch(0.54 0.165 354);
+  --sidebar: oklch(0.972 0.007 325);
+  --sidebar-foreground: oklch(0.215 0.020 315);
+  --sidebar-primary: oklch(0.54 0.18 350);
+  --sidebar-primary-foreground: oklch(0.99 0.004 340);
+  --sidebar-accent: oklch(0.942 0.022 342);
+  --sidebar-accent-foreground: oklch(0.36 0.13 348);
+  --sidebar-border: oklch(0.895 0.012 320);
+  --sidebar-ring: oklch(0.54 0.18 350);
 }
 
 .dark {
-  /* Deep Velvet Cocoa & Warm Rosewood Neutrals (Hue ~8–18) */
-  --background: oklch(0.165 0.015 12);
-  --foreground: oklch(0.948 0.009 18);
-  --card: oklch(0.205 0.019 12);
-  --card-foreground: oklch(0.948 0.009 18);
-  --popover: oklch(0.21 0.02 12);
-  --popover-foreground: oklch(0.948 0.009 18);
+  /* Deep Midnight Purple & Dark Plum Surfaces */
+  --background: oklch(0.142 0.024 312);
+  --foreground: oklch(0.955 0.008 320);
+  --card: oklch(0.178 0.028 315);
+  --card-foreground: oklch(0.955 0.008 320);
+  --popover: oklch(0.188 0.028 315);
+  --popover-foreground: oklch(0.955 0.008 320);
 
-  /* Soft Rose-Petal Primary */
-  --primary: oklch(0.72 0.145 356);
-  --primary-foreground: oklch(0.16 0.02 10);
+  /* Primary Pink Accent */
+  --primary: oklch(0.70 0.175 350);
+  --primary-foreground: oklch(0.142 0.024 312);
 
-  --secondary: oklch(0.258 0.022 12);
-  --secondary-foreground: oklch(0.935 0.009 18);
-  --muted: oklch(0.248 0.02 12);
-  --muted-foreground: oklch(0.69 0.018 15);
+  --secondary: oklch(0.228 0.030 316);
+  --secondary-foreground: oklch(0.94 0.010 320);
+  --muted: oklch(0.215 0.026 315);
+  --muted-foreground: oklch(0.71 0.020 316);
 
-  --accent: oklch(0.285 0.038 8);
-  --accent-foreground: oklch(0.93 0.032 14);
+  --accent: oklch(0.255 0.044 332);
+  --accent-foreground: oklch(0.94 0.025 345);
 
-  --destructive: oklch(0.66 0.185 24);
-  --border: oklch(0.92 0.016 14 / 11%);
-  --input: oklch(0.92 0.016 14 / 15%);
-  --ring: oklch(0.72 0.145 356);
+  --destructive: oklch(0.64 0.195 22);
+  --border: oklch(0.92 0.018 320 / 10%);
+  --input: oklch(0.92 0.018 320 / 15%);
+  --ring: oklch(0.70 0.175 350);
 
-  /* Pink Dark Brand Accents */
-  --brand-1: oklch(0.72 0.145 356);
-  --brand-2: oklch(0.76 0.135 12);
-  --brand-3: oklch(0.79 0.12 30);
-  --brand-soft: oklch(0.255 0.036 8);
+  /* Pink -> Plum-Rose -> Midnight Purple Accents */
+  --brand-1: oklch(0.70 0.175 350);
+  --brand-2: oklch(0.74 0.150 335);
+  --brand-3: oklch(0.62 0.145 308);
+  --brand-soft: oklch(0.245 0.052 338);
 
-  --chart-1: oklch(0.72 0.145 356);
-  --chart-2: oklch(0.77 0.125 28);
-  --chart-3: oklch(0.8 0.13 74);
-  --chart-4: oklch(0.66 0.085 155);
-  --chart-5: oklch(0.68 0.12 318);
+  --chart-1: oklch(0.70 0.175 350);
+  --chart-2: oklch(0.68 0.145 316);
+  --chart-3: oklch(0.78 0.13 74);
+  --chart-4: oklch(0.66 0.10 155);
+  --chart-5: oklch(0.64 0.14 295);
 
-  --sidebar: oklch(0.185 0.017 12);
-  --sidebar-foreground: oklch(0.935 0.009 18);
-  --sidebar-primary: oklch(0.72 0.145 356);
-  --sidebar-primary-foreground: oklch(0.16 0.02 10);
-  --sidebar-accent: oklch(0.265 0.032 8);
-  --sidebar-accent-foreground: oklch(0.94 0.02 14);
-  --sidebar-border: oklch(0.92 0.016 14 / 10%);
-  --sidebar-ring: oklch(0.72 0.145 356);
+  --sidebar: oklch(0.16 0.026 313);
+  --sidebar-foreground: oklch(0.94 0.010 320);
+  --sidebar-primary: oklch(0.70 0.175 350);
+  --sidebar-primary-foreground: oklch(0.142 0.024 312);
+  --sidebar-accent: oklch(0.245 0.042 332);
+  --sidebar-accent-foreground: oklch(0.94 0.020 345);
+  --sidebar-border: oklch(0.92 0.018 320 / 10%);
+  --sidebar-ring: oklch(0.70 0.175 350);
 }
 
 @layer base {
@@ -191,7 +191,7 @@
 
 /* ---------- Brand surfaces & decoration ---------- */
 
-/* Warm berry-to-rose shift — refined and editorial */
+/* Pink-to-plum editorial accent shift */
 .text-gradient {
   background-image: linear-gradient(
     115deg,
@@ -207,15 +207,15 @@
   background-image: linear-gradient(
     135deg,
     var(--brand-1) 0%,
-    color-mix(in oklab, var(--brand-1) 78%, var(--brand-2)) 100%
+    color-mix(in oklab, var(--brand-1) 80%, var(--brand-2)) 100%
   );
 }
 
 .bg-brand-soft {
   background-image: linear-gradient(
     135deg,
-    color-mix(in oklab, var(--brand-1) 10%, transparent),
-    color-mix(in oklab, var(--brand-3) 8%, transparent)
+    color-mix(in oklab, var(--brand-1) 11%, transparent),
+    color-mix(in oklab, var(--brand-3) 9%, transparent)
   );
 }
 
@@ -223,27 +223,27 @@
   background-image:
     linear-gradient(
       to right,
-      color-mix(in oklab, var(--foreground) 5%, transparent) 1px,
+      color-mix(in oklab, var(--foreground) 2.5%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      color-mix(in oklab, var(--foreground) 5%, transparent) 1px,
+      color-mix(in oklab, var(--foreground) 2.5%, transparent) 1px,
       transparent 1px
     );
-  background-size: 52px 52px;
+  background-size: 56px 56px;
 }
 
 .bg-dots {
   background-image: radial-gradient(
-    color-mix(in oklab, var(--foreground) 11%, transparent) 1px,
+    color-mix(in oklab, var(--foreground) 8%, transparent) 1px,
     transparent 1px
   );
   background-size: 20px 20px;
 }
 
 .mask-fade-b {
-  mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 25%, transparent 95%);
 }
 
 .mask-fade-edges {
@@ -251,20 +251,20 @@
 }
 
 .glass {
-  background: color-mix(in oklab, var(--background) 82%, transparent);
-  backdrop-filter: blur(14px) saturate(130%);
+  background: color-mix(in oklab, var(--background) 84%, transparent);
+  backdrop-filter: blur(16px) saturate(130%);
 }
 
-/* Soft rose-gold ambient light instead of neon glows */
+/* Subtle midnight-purple and soft pink ambient wash */
 .hero-glow {
   background:
     radial-gradient(
-      46rem 28rem at 15% -8%,
-      color-mix(in oklab, var(--brand-1) 12%, transparent),
+      48rem 30rem at 14% -6%,
+      color-mix(in oklab, var(--brand-1) 9%, transparent),
       transparent 72%
     ),
     radial-gradient(
-      38rem 26rem at 85% 2%,
+      42rem 28rem at 86% 4%,
       color-mix(in oklab, var(--brand-3) 11%, transparent),
       transparent 72%
     );
@@ -272,27 +272,27 @@
 
 .card-hover {
   transition:
-    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 220ms ease,
-    border-color 220ms ease;
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms ease,
+    border-color 200ms ease;
 }
 
 .card-hover:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in oklab, var(--brand-1) 40%, var(--border));
+  transform: translateY(-1px);
+  border-color: color-mix(in oklab, var(--brand-1) 32%, var(--border));
   box-shadow:
-    0 2px 4px color-mix(in oklab, var(--foreground) 4%, transparent),
-    0 12px 28px -12px color-mix(in oklab, var(--foreground) 10%, transparent);
+    0 1px 2px color-mix(in oklab, var(--foreground) 4%, transparent),
+    0 10px 24px -14px color-mix(in oklab, var(--foreground) 12%, transparent);
 }
 
 .ring-brand {
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--brand-1) 30%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--brand-1) 28%, transparent);
 }
 
 .shadow-brand {
   box-shadow:
-    0 1px 0 color-mix(in oklab, white 18%, transparent) inset,
-    0 8px 20px -8px color-mix(in oklab, var(--brand-1) 36%, transparent);
+    0 1px 0 color-mix(in oklab, white 16%, transparent) inset,
+    0 6px 16px -6px color-mix(in oklab, var(--brand-1) 30%, transparent);
 }
 
 /* ---------- Motion ---------- */

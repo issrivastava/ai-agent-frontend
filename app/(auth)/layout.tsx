@@ -48,7 +48,9 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           className="relative flex w-fit items-center gap-2.5 text-lg font-semibold tracking-tight"
         >
           <LogoMark />
-          AI Agent Platform
+          <span>
+            Nexora<span className="text-brand-1">.ai</span>
+          </span>
         </Link>
 
         <div className="relative max-w-lg space-y-8">
@@ -118,7 +120,9 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <div className="flex items-center justify-between border-b p-4 lg:hidden">
           <Link href="/" className="flex items-center gap-2 font-semibold">
             <LogoMark className="size-8 rounded-lg" />
-            AI Agent Platform
+            <span>
+              Nexora<span className="text-brand-1">.ai</span>
+            </span>
           </Link>
           <Link
             href="/"

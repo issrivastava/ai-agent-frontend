@@ -1,25 +1,23 @@
 import Link from 'next/link';
-import { ArrowUpRight, Bot, Building2, Mail } from 'lucide-react';
+import { ArrowUpRight, Building2, Mail } from 'lucide-react';
+import { Logo } from '@/components/brand/logo';
 import { SUPPORT_EMAIL, supportMailto } from '@/lib/contact';
 
 /** The footer shared by the landing page and the legal pages. */
 export function SiteFooter() {
   return (
-    <footer className="border-t bg-muted/20">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="grid gap-8 md:grid-cols-[1.6fr_1fr_1fr_1fr_1fr_1fr]">
-          <div>
-            <div className="flex items-center gap-2 font-semibold">
-              <span className="bg-brand-gradient shadow-brand flex size-8 items-center justify-center rounded-lg text-white">
-                <Bot className="size-4" />
-              </span>
-              AI Agent Platform
-            </div>
+    <footer className="border-t border-border/80 bg-muted/20">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr_1.35fr]">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
+            <Link href="/" className="inline-flex items-center">
+              <Logo markClassName="size-8 rounded-lg" subtitle={null} />
+            </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
               Supervised AI agents for customer support, billing operations, and document
               extraction.
             </p>
-            <p className="mt-4 inline-flex items-center gap-1.5 rounded-full border bg-card px-2.5 py-1 text-[11px] text-muted-foreground">
+            <p className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
               <span className="size-1.5 rounded-full bg-emerald-500" />
               All systems operational
             </p>
@@ -131,13 +129,13 @@ export function SiteFooter() {
                   Email us
                 </a>
               </li>
-              <li className="text-xs break-all text-muted-foreground/80">{SUPPORT_EMAIL}</li>
+              <li className="text-xs break-words text-muted-foreground/80">{SUPPORT_EMAIL}</li>
             </ul>
           </div>
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t pt-6 text-xs text-muted-foreground">
-          <span>© 2026 AI Agent Platform. Supervised automation.</span>
+          <span>© 2026 Nexora.ai. Supervised automation.</span>
           <span className="flex items-center gap-1.5">
             <Building2 className="size-3.5" />
             For warehouse, logistics, and support teams
