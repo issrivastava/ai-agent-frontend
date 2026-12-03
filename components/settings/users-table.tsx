@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
 import { DataTable, SortableHeader } from '@/components/shared/data-table';
+import { UserAvatar } from '@/components/profile/user-avatar';
 import { useUpdateUserRole, useUsers } from '@/hooks/useUsers';
 import { useAuth } from '@/providers/auth-provider';
 import { roles, type Role, type User } from '@/types/user';
@@ -22,11 +23,14 @@ export function UsersTable() {
         accessorKey: 'name',
         header: ({ column }) => <SortableHeader column={column} title="Name" />,
         cell: ({ row }) => (
-          <span className="font-medium">
-            {row.original.name}
-            {row.original.id === me.id && (
-              <span className="ml-2 text-xs text-muted-foreground">(you)</span>
-            )}
+          <span className="flex items-center gap-2">
+            <UserAvatar name={row.original.name} avatarUrl={row.original.avatarUrl} size={28} />
+            <span className="font-medium">
+              {row.original.name}
+              {row.original.id === me.id && (
+                <span className="ml-2 text-xs text-muted-foreground">(you)</span>
+              )}
+            </span>
           </span>
         ),
       },
