@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import {
   CalendarDays,
+  CircleDot,
   Hash,
   History,
   Loader2,
@@ -23,9 +24,9 @@ import { ConfirmDialog } from '@/components/shared/confirm-dialog';
 import { ErrorState } from '@/components/shared/error-state';
 import { FilterSelect } from '@/components/shared/filter-select';
 import { StatusBadge } from '@/components/shared/status-badge';
-import { useReassignTicket, useTicket } from '@/hooks/useTickets';
+import { useReassignTicket, useTicket, useUpdateTicketStatus } from '@/hooks/useTickets';
 import { useAuth } from '@/providers/auth-provider';
-import { agents, type Ticket } from '@/types/ticket';
+import { agents, ticketStatuses, type Ticket, type TicketStatus } from '@/types/ticket';
 import { PriorityBadge } from '../shared/priority-badge';
 import { TicketStatusTimeline } from './ticket-timeline';
 
@@ -52,8 +53,10 @@ function MetaCard({
 function TicketDetails({ ticket }: { ticket: Ticket }) {
   const { can } = useAuth();
   const [agent, setAgent] = useState<string>(ticket.assignedAgent);
+  const [status, setStatus] = useState<TicketStatus>(ticket.status);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const reassign = useReassignTicket();
+  const updateStatus = useUpdateTicketStatus();
   const createdAt = new Date(ticket.createdAt);
 
   return (
@@ -115,6 +118,38 @@ function TicketDetails({ ticket }: { ticket: Ticket }) {
 
       {can('tickets:reassign') && (
         <>
+          <div className="space-y-2 border-t pt-4">
+            <p className="flex items-center gap-1.5 text-sm font-medium">
+              <CircleDot className="size-3.5 text-brand-1" />
+              Change status
+            </p>
+            <div className="flex gap-2">
+              <select
+                aria-label="Ticket status"
+                value={status}
+                onChange={(e) => setStatus(e.target.value as TicketStatus)}
+                disabled={updateStatus.isPending}
+                className="h-9 flex-1 rounded-lg border border-input bg-background px-3 text-sm capitalize outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-60"
+              >
+                {ticketStatuses.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+              <Button
+                disabled={status === ticket.status || updateStatus.isPending}
+                onClick={() => updateStatus.mutate({ id: ticket.id, status })}
+                className="bg-brand-gradient text-white hover:brightness-105"
+              >
+                {updateStatus.isPending ? <Loader2 className="size-4 animate-spin" /> : 'Update'}
+              </Button>
+            </div>
+            <p className="text-[11px] text-muted-foreground">
+              Resolved and closed tickets no longer count as open on the dashboard.
+            </p>
+          </div>
+
           <div className="space-y-2 border-t pt-4">
             <p className="flex items-center gap-1.5 text-sm font-medium">
               <UserCog className="size-3.5 text-brand-1" />

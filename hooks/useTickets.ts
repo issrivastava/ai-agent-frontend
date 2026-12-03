@@ -2,7 +2,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tansta
 import { toast } from 'sonner';
 import { api } from '@/lib/api';
 import { getErrorMessage } from '@/lib/errors';
-import type { Ticket, TicketFilters } from '@/types/ticket';
+import type { Ticket, TicketFilters, TicketStatus } from '@/types/ticket';
 
 export type TicketQuery = TicketFilters & { search?: string; page?: number; limit?: number };
 
@@ -41,5 +41,20 @@ export function useReassignTicket() {
       queryClient.invalidateQueries({ queryKey: ['ticket', ticket.id] });
     },
     onError: (e) => toast.error(getErrorMessage(e, 'Reassignment failed')),
+  });
+}
+
+export function useUpdateTicketStatus() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, status }: { id: string; status: TicketStatus }) =>
+      (await api.patch<Ticket>(`/tickets/${id}`, { status })).data,
+    onSuccess: (ticket) => {
+      toast.success(`${ticket.id} is now ${ticket.status}`);
+      // Refreshes the list, the dashboard counts (['tickets', 'stats']) and the open ticket.
+      queryClient.invalidateQueries({ queryKey: ['tickets'] });
+      queryClient.invalidateQueries({ queryKey: ['ticket', ticket.id] });
+    },
+    onError: (e) => toast.error(getErrorMessage(e, 'Could not change the status')),
   });
 }
