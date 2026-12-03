@@ -1,6 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { LogOut } from 'lucide-react';
+import { UserAvatar } from '@/components/profile/user-avatar';
 import { useLogout } from '@/hooks/useAuth';
 import { useAuth } from '@/providers/auth-provider';
 
@@ -8,21 +10,24 @@ export function SidebarUser() {
   const { user } = useAuth();
   const logout = useLogout();
 
-  const initials = user.name
-    .split(' ')
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase();
-
   return (
     <div className="border-t p-3">
       <div className="flex items-center gap-3 rounded-lg bg-card/70 p-2 ring-1 ring-border/60">
-        <div className="bg-brand-gradient shadow-brand flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white">
-          {initials}
-        </div>
+        <Link
+          href="/profile"
+          aria-label="Open your profile"
+          title="Open your profile"
+          className="shrink-0 rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        >
+          <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size={36} />
+        </Link>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-medium">{user.name}</p>
+          <Link
+            href="/profile"
+            className="block truncate rounded text-sm font-medium outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          >
+            {user.name}
+          </Link>
           <p className="truncate text-[11px] text-muted-foreground capitalize">
             {user.role} · {user.email}
           </p>

@@ -2,9 +2,10 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { BookOpen, ChevronDown, KeyRound, LogOut, Settings, UserPlus } from 'lucide-react';
+import { BookOpen, ChevronDown, KeyRound, LogOut, Settings, UserPlus, UserRound } from 'lucide-react';
 import { ChangePasswordDialog } from '@/components/auth/change-password-dialog';
 import { RequestRoleDialog } from '@/components/auth/request-role';
+import { UserAvatar } from '@/components/profile/user-avatar';
 import { useLogout } from '@/hooks/useAuth';
 import { useRoleRequests } from '@/hooks/useRoleRequests';
 import { useUiStore } from '@/lib/ui-store';
@@ -36,13 +37,6 @@ export function UserMenu() {
     };
   }, [open]);
 
-  const initials = user.name
-    .split(' ')
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase();
-
   return (
     <div ref={ref} className="relative">
       <button
@@ -52,9 +46,7 @@ export function UserMenu() {
         onClick={() => setOpen((o) => !o)}
         className="flex items-center gap-1.5 rounded-full p-0.5 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >
-        <span className="bg-brand-gradient shadow-brand flex size-8 items-center justify-center rounded-full text-xs font-semibold text-white">
-          {initials}
-        </span>
+        <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size={32} className="shadow-brand" />
         <ChevronDown className="hidden size-3.5 text-muted-foreground sm:block" />
       </button>
 
@@ -65,9 +57,7 @@ export function UserMenu() {
         >
           <div className="bg-brand-soft p-3">
             <div className="flex items-center gap-2.5">
-              <span className="bg-brand-gradient flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white">
-                {initials}
-              </span>
+              <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size={36} />
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium">{user.name}</p>
                 <p className="truncate text-xs text-muted-foreground">{user.email}</p>
@@ -79,6 +69,15 @@ export function UserMenu() {
           </div>
 
           <div className="p-1">
+            <Link
+              href="/profile"
+              role="menuitem"
+              onClick={() => setOpen(false)}
+              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors hover:bg-muted"
+            >
+              <UserRound className="size-4 text-muted-foreground" />
+              Your profile
+            </Link>
             {can('users:manage') && (
               <Link
                 href="/settings"
