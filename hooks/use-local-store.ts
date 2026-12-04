@@ -63,11 +63,17 @@ export function useLocalStore<T>(
   const serverSnapshot = useCallback(() => fallback, [fallback]);
 
   const value = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
-  const setValue = (next: T | ((prev: T) => T)) => {
-    const resolved =
-      typeof next === 'function' ? (next as (prev: T) => T)(readValue(key, fallback)) : next;
-    writeValue(key, resolved);
-  };
+  // The setter keeps the same identity as long as the key and the fallback
+  // stay the same. A new setter on every render would restart any effect
+  // that depends on it.
+  const setValue = useCallback(
+    (next: T | ((prev: T) => T)) => {
+      const resolved =
+        typeof next === 'function' ? (next as (prev: T) => T)(readValue(key, fallback)) : next;
+      writeValue(key, resolved);
+    },
+    [key, fallback],
+  );
 
   return [value, setValue];
 }

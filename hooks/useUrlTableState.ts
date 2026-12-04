@@ -14,6 +14,10 @@ export function useUrlTableState() {
 
   const search = searchParams.get('q') ?? '';
   const page = Math.max(1, Number(searchParams.get('page')) || 1);
+  // The url as it is right now. When it changes the pending search is applied
+  // to the new url, so a filter or a page that changed in the meantime is not
+  // thrown away.
+  const urlSignature = searchParams.toString();
 
   const setParams = (updates: Record<string, string>) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -44,8 +48,10 @@ export function useUrlTableState() {
       setParams({ q: searchDraft });
     }, SEARCH_DEBOUNCE_MS);
     return () => clearTimeout(timer);
+    // The url is part of the dependencies, so a filter that changes while the
+    // search is pending is kept when the search is pushed to the url.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchDraft, search]);
+  }, [searchDraft, search, urlSignature]);
 
   return {
     search,

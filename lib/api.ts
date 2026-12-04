@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { API_BASE } from './api-base';
 
 /**
  * Every request gives up after this long. Without it a dropped connection
@@ -10,7 +11,7 @@ export const api = axios.create({
   // In development and on Vercel this is a relative path: the Next server
   // forwards /api to the backend (see next.config.ts). That keeps the session
   // cookie on the same host as the app, so it is always sent.
-  baseURL: process.env.NEXT_PUBLIC_API_URL,
+  baseURL: API_BASE,
   withCredentials: true,
   timeout: REQUEST_TIMEOUT_MS,
   headers: { 'Content-Type': 'application/json' },

@@ -224,7 +224,15 @@ export function TicketDrawer({
           </div>
         )}
         {isError && <ErrorState message="Could not load this ticket." onRetry={() => refetch()} />}
-        {ticket && <TicketDetails key={ticket.id} ticket={ticket} />}
+        {ticket && (
+          // The key follows the details that the form starts from, so when the
+          // ticket is refetched the form is rebuilt from the server instead of
+          // keeping a choice that is out of date.
+          <TicketDetails
+            key={`${ticket.id}-${ticket.status}-${ticket.assignedAgent}`}
+            ticket={ticket}
+          />
+        )}
       </SheetContent>
     </Sheet>
   );

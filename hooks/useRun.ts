@@ -27,7 +27,10 @@ export function useRunDecision(id: string) {
   return useMutation({
     mutationFn: async (decision: 'approved' | 'rejected') =>
       (await api.post<Run>(`/runs/${id}/decision`, { decision })).data,
-    onSuccess: (run, decision) => {
+    onSuccess: async (run, decision) => {
+      // A poll that was already on its way must not land after the decision
+      // and put the old state back on screen.
+      await queryClient.cancelQueries({ queryKey: ['run', id] });
       queryClient.setQueryData(['run', id], run);
       toast.success(decision === 'approved' ? 'Step approved' : 'Step rejected');
     },

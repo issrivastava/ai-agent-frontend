@@ -1,4 +1,4 @@
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? '/api';
+import { API_BASE } from './api-base';
 
 /** The picture the user uploaded, as a URL the browser can load. */
 export function pictureSrc(avatarUrl: string | null | undefined) {

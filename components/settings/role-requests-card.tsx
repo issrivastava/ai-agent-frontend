@@ -37,16 +37,20 @@ export function RoleRequestsCard() {
 
   const approve = (request: RoleRequest) => {
     setBusyId(request.id);
-    resolve(request.id, 'approved');
-    toast.success(`${request.name} is now an ${request.requestedRole}.`);
-    setBusyId(null);
+    // The change is only announced once the server has confirmed it. When it
+    // fails, the mutation shows the error instead.
+    resolve(request.id, 'approved', {
+      onSuccess: () => toast.success(`${request.name} is now ${request.requestedRole}.`),
+      onSettled: () => setBusyId(null),
+    });
   };
 
   const reject = (request: RoleRequest) => {
     setBusyId(request.id);
-    resolve(request.id, 'rejected');
-    toast.success(`Role request from ${request.name} rejected.`);
-    setBusyId(null);
+    resolve(request.id, 'rejected', {
+      onSuccess: () => toast.success(`Role request from ${request.name} rejected.`),
+      onSettled: () => setBusyId(null),
+    });
   };
 
   const pendingCount = requests.filter((request) => request.status === 'pending').length;

@@ -8,5 +8,8 @@ export default defineConfig({
     setupFiles: ['./vitest.setup.ts'],
     include: ['__tests__/**/*.test.{ts,tsx}'],
     css: false,
+    // Some tests type a whole field one character at a time, which is slow
+    // in jsdom. The default of 5 seconds is too tight for those.
+    testTimeout: 20_000,
   },
 });

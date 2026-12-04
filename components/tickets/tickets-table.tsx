@@ -15,9 +15,6 @@ import {
   ticketPriorities,
   ticketRanges,
   ticketStatuses,
-  type TicketPriority,
-  type TicketRange,
-  type TicketStatus,
 } from '@/types/ticket';
 import { ticketColumns } from './ticket-columns';
 import { TicketDrawer } from './ticket-drawer';
@@ -26,6 +23,11 @@ const EMPTY: never[] = [];
 const SEARCH_DEBOUNCE_MS = 300;
 const PAGE_SIZE = 10;
 
+/** The value from the url when the server knows it, otherwise null. */
+function oneOf<T extends string>(value: string | null, allowed: readonly T[]): T | null {
+  return value !== null && (allowed as readonly string[]).includes(value) ? (value as T) : null;
+}
+
 export function TicketsTable() {
   const router = useRouter();
   const pathname = usePathname();
@@ -33,12 +35,19 @@ export function TicketsTable() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   // Filters and the page live in the URL so a view can be shared and restored.
-  const status = (searchParams.get('status') as TicketStatus | null) ?? 'all';
-  const priority = (searchParams.get('priority') as TicketPriority | null) ?? 'all';
-  const agent = searchParams.get('agent') ?? 'all';
-  const range = (searchParams.get('range') as TicketRange | null) ?? 'all';
+  // A value that the server does not know (a hand-edited link, or one from an
+  // older release) falls back to "all" instead of being sent and rejected.
+  const status = oneOf(searchParams.get('status'), ticketStatuses) ?? 'all';
+  const priority = oneOf(searchParams.get('priority'), ticketPriorities) ?? 'all';
+  const agent = oneOf(searchParams.get('agent'), agents) ?? 'all';
+  const range = oneOf(searchParams.get('range'), ticketRanges) ?? 'all';
   const search = searchParams.get('q') ?? '';
   const page = Math.max(1, Number(searchParams.get('page')) || 1);
+
+  // The url as it is right now. When it changes the pending search is applied
+  // to the new url, so a filter or a page that changed in the meantime is not
+  // thrown away.
+  const urlSignature = searchParams.toString();
 
   const setParams = (updates: Record<string, string>) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -70,8 +79,10 @@ export function TicketsTable() {
       setParams({ q: searchDraft });
     }, SEARCH_DEBOUNCE_MS);
     return () => clearTimeout(timer);
+    // The url is part of the dependencies, so a filter that changes while the
+    // search is pending is kept when the search is pushed to the url.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchDraft, search]);
+  }, [searchDraft, search, urlSignature]);
 
   const onSearchChange = (value: string) => setSearchDraft(value);
 
