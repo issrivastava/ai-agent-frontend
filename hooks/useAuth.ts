@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 import { toast } from 'sonner';
 import { api } from '@/lib/api';
 import { getErrorMessage } from '@/lib/errors';
@@ -17,6 +18,18 @@ import type { User } from '@/types/user';
 const AUTH_TIMEOUT_MS = 15_000;
 
 /**
+ * The pending full-page-load fallback, if there is one. It belongs to the
+ * page that started it, so it is thrown away when that page is left.
+ */
+let dashboardFallback: ReturnType<typeof setTimeout> | undefined;
+
+function clearDashboardFallback() {
+  if (dashboardFallback === undefined) return;
+  clearTimeout(dashboardFallback);
+  dashboardFallback = undefined;
+}
+
+/**
  * Opens the dashboard. The client-side router is tried first; if it has not
  * committed within a couple of seconds (a slow or dropped connection can leave
  * the request hanging) a full page load finishes the job, so the user is never
@@ -24,7 +37,9 @@ const AUTH_TIMEOUT_MS = 15_000;
  */
 function goToDashboard(router: { replace: (href: string) => void }) {
   router.replace('/dashboard');
-  setTimeout(() => {
+  clearDashboardFallback();
+  dashboardFallback = setTimeout(() => {
+    dashboardFallback = undefined;
     if (window.location.pathname !== '/dashboard') {
       // A full page load is the fallback when the router never commits, so
       // the session cookie is sent with a plain document request.
@@ -34,9 +49,19 @@ function goToDashboard(router: { replace: (href: string) => void }) {
   }, 2500);
 }
 
+/**
+ * The fallback of goToDashboard only belongs to the page that asked for it.
+ * When the person leaves that page the timer must not drag them back to the
+ * dashboard and undo what they clicked.
+ */
+function useCancelDashboardFallback() {
+  useEffect(() => clearDashboardFallback, []);
+}
+
 export function useLogin() {
   const router = useRouter();
   const queryClient = useQueryClient();
+  useCancelDashboardFallback();
   return useMutation({
     mutationFn: async (data: LoginInput) =>
       (await api.post<{ user: User }>('/auth/login', data, { timeout: AUTH_TIMEOUT_MS })).data,
@@ -54,6 +79,7 @@ export function useLogin() {
 export function useRegister() {
   const router = useRouter();
   const queryClient = useQueryClient();
+  useCancelDashboardFallback();
   return useMutation({
     mutationFn: async ({ name, email, password }: RegisterInput) => {
       // The backend signs the new account in and sets the session cookie, so

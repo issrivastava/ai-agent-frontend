@@ -88,7 +88,16 @@ export function useRoleRequests() {
     pendingFor,
     submit: (input: NewRoleRequest) =>
       create.mutate({ requestedRole: input.requestedRole, note: input.note }),
-    resolve: (id: string, status: 'approved' | 'rejected') => resolve.mutate({ id, status }),
+    // The callbacks let the caller wait for the answer instead of assuming
+    // that the change went through.
+    resolve: (
+      id: string,
+      status: 'approved' | 'rejected',
+      options?: {
+        onSuccess?: (request: RoleRequest) => void;
+        onSettled?: () => void;
+      },
+    ) => resolve.mutate({ id, status }, options),
     isSubmitting: create.isPending,
     isResolving: resolve.isPending,
     /** The signed-in person's own request, if it is still waiting. */

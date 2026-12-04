@@ -11,6 +11,7 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useExtraction } from '@/hooks/useExtractions';
+import { API_BASE } from '@/lib/api-base';
 import { downloadFile, fieldsToCsv } from '@/lib/export';
 import { cn } from '@/lib/utils';
 import type { ExtractedField } from '@/types/extraction';
@@ -65,7 +66,9 @@ export function ExtractionViewer({ id }: { id: string }) {
 
   const baseName = job.fileName.replace(/\.[^.]+$/, '');
   const processing = job.status === 'queued' || job.status === 'processing';
-  const fileUrl = `${process.env.NEXT_PUBLIC_API_URL}/extractions/${job.id}/file`;
+  // The same fallback the rest of the app uses, so a build without the
+  // variable does not end up with "undefined/extractions/...".
+  const fileUrl = `${API_BASE}/extractions/${job.id}/file`;
 
   return (
     <div className="max-w-4xl space-y-6">

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm, useWatch } from 'react-hook-form';
+import { useForm, useWatch, type Control } from 'react-hook-form';
 import { KeyRound, Save } from 'lucide-react';
 import { ChangePasswordDialog } from '@/components/auth/change-password-dialog';
 import { AvatarPicker } from '@/components/profile/avatar-picker';
@@ -23,6 +23,21 @@ import { profileSchema, type ProfileInput } from '@/lib/validations/profile';
 import { useAuth } from '@/providers/auth-provider';
 
 const BIO_MAX = 300;
+
+/**
+ * The "12/300" counter under the bio box.
+ *
+ * It lives in its own component so a keystroke only re-renders the counter
+ * and not the whole form with the picture and the password dialog in it.
+ */
+function BioCounter({ control }: { control: Control<ProfileInput> }) {
+  const bio = useWatch({ control, name: 'bio' }) ?? '';
+  return (
+    <span className="text-xs text-muted-foreground">
+      {bio.length}/{BIO_MAX}
+    </span>
+  );
+}
 
 /**
  * The profile of the signed-in user: the picture, the details that can be
@@ -59,8 +74,6 @@ export function ProfileForm() {
       bio: user.bio ?? '',
     });
   }, [reset, user.name, user.jobTitle, user.phone, user.bio]);
-
-  const bio = useWatch({ control, name: 'bio' }) ?? '';
 
   return (
     <div className="space-y-5">
@@ -138,9 +151,7 @@ export function ProfileForm() {
               <div className="space-y-1.5 sm:col-span-2">
                 <div className="flex items-center justify-between">
                   <Label htmlFor="profile-bio">Bio</Label>
-                  <span className="text-xs text-muted-foreground">
-                    {bio.length}/{BIO_MAX}
-                  </span>
+                  <BioCounter control={control} />
                 </div>
                 <Textarea
                   id="profile-bio"
