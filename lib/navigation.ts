@@ -2,6 +2,7 @@ import {
   Activity,
   FileSearch,
   LayoutDashboard,
+  MessageSquare,
   Settings,
   Ticket,
   Workflow,
@@ -27,6 +28,13 @@ export const navItems: NavItem[] = [
     icon: LayoutDashboard,
     group: 'Workspace',
     description: 'Live KPIs, approvals, and everything happening across your agents.',
+  },
+  {
+    href: '/chat',
+    label: 'AI assistant',
+    icon: MessageSquare,
+    group: 'Workspace',
+    description: 'Ask your workspace anything. The assistant reads the live data before it answers.',
   },
   {
     href: '/tickets',
