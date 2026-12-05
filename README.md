@@ -71,6 +71,7 @@ Sign in with an account created by the backend's seed script. Restart `npm run d
 | `/contact` | Public contact form |
 | `/terms`, `/privacy` | Terms and conditions, and the privacy policy |
 | `/dashboard` | Ticket and run overview |
+| `/chat` | AI assistant: ask about the workspace and get a streamed answer |
 | `/tickets` | Filter, search and reassign tickets |
 | `/workflows` | Build workflows, run them on a chosen ticket |
 | `/runs`, `/runs/[id]` | Run list and live run viewer with approvals |
@@ -95,11 +96,11 @@ The permission table lives in `lib/permissions.ts`.
 app/
   (auth)/         login, register, forgot and reset password
   (marketing)/    landing page, terms and conditions, privacy policy
-  (dashboard)/    the signed-in app: dashboard, tickets, workflows, runs, extractions, settings
+  (dashboard)/    the signed-in app: dashboard, chat, tickets, workflows, runs, extractions, settings
 components/
-  layout/ shared/ tickets/ workflows/ runs/ extractions/ dashboard/ landing/ ui/
+  layout/ shared/ tickets/ workflows/ runs/ extractions/ dashboard/ chat/ landing/ ui/
 hooks/            one hook per API area (TanStack Query)
-lib/              api client, permissions, navigation, validations, export, errors
+lib/              api client, permissions, navigation, validations, export, errors, chat stream
 providers/        query, theme and auth providers
 types/            shared TypeScript types
 __tests__/        tests
@@ -107,6 +108,10 @@ proxy.ts          route protection: redirects signed-out users to /login
 ```
 
 Components never call the API directly. They use the hooks in `hooks/`.
+
+### The AI assistant
+
+The assistant on `/chat` (and the floating widget in the top bar) reads the live workspace through the backend and answers as it writes. It uses `fetch` with a stream reader instead of axios, because axios cannot read a streamed response. The events come from the backend as server-sent events and are parsed in `lib/chat-stream.ts`.
 
 ## Testing
 
